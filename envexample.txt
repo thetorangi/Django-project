@@ -1,0 +1,28 @@
+DEBUG=True
+SECRET_KEY=d your key 
+DATABASE_URL=sqlite:///db.sqlite3
+
+# Google OAuth2 (fill in your credentials from Google Cloud Console)
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY= your key
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET=  your secret
+
+# Facebook OAuth (fill in from Facebook Developers) ß
+SOCIAL_AUTH_FACEBOOK_KEY= your key
+SOCIAL_AUTH_FACEBOOK_SECRET=your secret
+
+ALLOWED_HOSTS=localhost,127.0.0.1
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+
+
+#below is dockerignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.venv/
+db.sqlite3
+staticfiles/
+media/
+.git/

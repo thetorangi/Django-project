@@ -1,0 +1,65 @@
+{% extends "base/base.html" %}
+{% block title %}Air Temperature — IA Platform{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+    <h1 style="font-size:1.4rem;">Singapore Air Temperature</h1>
+    {% if timestamp %}
+    <span style="font-size:0.8rem;color:#888;">
+        Last updated: {{ timestamp }}
+    </span>
+    {% endif %}
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+{% if stations %}
+<p style="font-size:0.85rem;color:#666;margin-bottom:0.75rem;">
+    {{ station_count }} station(s) reporting. Sorted by temperature (hottest first).
+    Data cached for 5 minutes.
+</p>
+
+<div class="card" style="padding:0;overflow:hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Station ID</th>
+                <th>Name</th>
+                <th>Temperature</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for station in stations %}
+            <tr>
+                <td style="color:#999;">{{ forloop.counter }}</td>
+                <td><code>{{ station.station_id }}</code></td>
+                <td>{{ station.name }}</td>
+                <td>
+                    <strong>
+                        {% if station.temperature is not None %}
+                            {{ station.temperature }} {{ station.unit }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </strong>
+                </td>
+                <td>{{ station.latitude|default:"—" }}</td>
+                <td>{{ station.longitude|default:"—" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+<div class="card" style="text-align:center;padding:2rem;color:#999;">
+    No station data available. The API may be temporarily unreachable.
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base/base.html" %}
+{% block title %}{{ symbol }} Not Found — IA Platform{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;padding:3rem;">
+    <h1 style="color:#c0392b;">Symbol Not Found</h1>
+    <p style="color:#666;margin:1rem 0;">No data found for "{{ symbol }}". It may be an invalid symbol or the market is currently unavailable.</p>
+    <a href="{% url 'coin-list' %}" class="btn btn-primary">Back to Markets</a>
+</div>
+{% endblock %}

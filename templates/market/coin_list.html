@@ -1,0 +1,73 @@
+{% extends "base/base.html" %}
+{% block title %}Markets — IA Platform{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+    <h1 style="font-size:1.4rem;">Crypto Markets</h1>
+    <form method="get" style="display:flex;gap:0.5rem;">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search symbol (e.g. BTC)"
+               style="padding:0.4rem 0.75rem;border:1px solid #ccc;border-radius:4px;">
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        {% if search %}<a href="{% url 'coin-list' %}" class="btn btn-sm" style="background:#eee;">Clear</a>{% endif %}
+    </form>
+</div>
+
+{% if search %}
+<p style="font-size:0.85rem;color:#666;margin-bottom:0.75rem;">
+    Showing {{ tickers|length }} result(s) for "{{ search }}" — <a href="{% url 'coin-list' %}">View all</a>
+</p>
+{% else %}
+<p style="font-size:0.85rem;color:#666;margin-bottom:0.75rem;">
+    Showing top 100 of {{ total }} pairs — use search to filter.
+</p>
+{% endif %}
+
+<div class="card" style="padding:0;overflow:hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Last Price</th>
+                <th>24h Change</th>
+                <th>Change %</th>
+                <th>Trend</th>
+                <th>24h Volume</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for coin in tickers %}
+            <tr>
+                <td><strong>{{ coin.symbol }}</strong></td>
+                <td>{{ coin.lastPrice }}</td>
+                <td style="{% if coin.priceChange|floatformat:2 > '0' %}color:#155724{% elif coin.priceChange < '0' %}color:#721c24{% endif %}">
+                    {{ coin.priceChange }}
+                </td>
+                <td>{{ coin.priceChangePercent }}%</td>
+                <td>
+                    <span class="badge
+                        {% if coin.trend == 'UP' %}badge-up
+                        {% elif coin.trend == 'DOWN' %}badge-down
+                        {% else %}badge-neutral{% endif %}">
+                        {{ coin.trend }}
+                    </span>
+                </td>
+                <td>{{ coin.volume|floatformat:0 }}</td>
+                <td>
+                    <a href="{% url 'coin-detail' coin.symbol %}" class="btn btn-sm btn-primary">
+                        View
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align:center;color:#999;padding:2rem;">
+                    {% if search %}No coins matching "{{ search }}".{% else %}No market data available.{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

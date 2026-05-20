@@ -1,0 +1,35 @@
+{% extends "base/base.html" %}
+{% block title %}Register — IA Platform{% endblock %}
+{% block content %}
+<div style="max-width:420px; margin:3rem auto;">
+    <div class="card">
+        <h2>Create Account</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+
+        <div class="oauth-buttons">
+            <a href="{% url 'social:begin' 'google-oauth2' %}" class="btn btn-google" style="flex:1; text-align:center;">
+                Sign in with Google
+            </a>
+            <a href="{% url 'social:begin' 'facebook' %}" class="btn btn-facebook" style="flex:1; text-align:center;">
+                Sign in with Facebook
+            </a>
+        </div>
+
+        <p style="margin-top:1rem; font-size:0.875rem; text-align:center;">
+            Already have an account? <a href="{% url 'login' %}">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
